@@ -1,0 +1,122 @@
+//HW_01 Task1 
+#include <iostream>
+class Student
+{
+private:
+	std::string name;
+	std::string lastName;
+	std::string superLastName;
+	int Date;
+	int month;
+	int year;
+	int Age;
+	std::string phone;
+
+public:
+	Student(std::string p_name, std::string p_lastName, std::string p_superLastName, int p_Date, int p_month, int p_year, std::string p_phone) : name(p_name), lastName(p_lastName), superLastName(p_superLastName), Date(p_Date), month(p_month),year(p_year), phone(p_phone) {};
+	std::string getName()
+	{
+		return name;
+	}
+	std::string getLastName()
+	{
+		return lastName;
+	}
+	std::string getSuperLastName()
+	{
+		return superLastName;
+	}
+	int getDateOfAge(int date, int month, int year)
+	{
+		return date, month, year;
+	}
+	std::string getPhone()
+	{
+		return phone;
+	}
+
+	void setDate(int p_date)
+	{
+		if (p_date >= 0 && p_date <= 31)
+		{ Date = p_date; }
+		else
+		{
+			throw std::runtime_error("date");
+		}
+	}
+	void setMonth(int p_month)
+	{
+		if (p_month >= 0 && p_month <= 12)
+		{
+			month = p_month;
+		}
+		else
+		{
+			throw std::runtime_error("mes");
+		}
+	}
+	void setYear(int p_year)
+	{
+		if (p_year >= 1900 && p_year <= 2025)
+		{
+			year = p_year;
+		}
+		else
+		{
+			throw std::runtime_error("year");
+		}
+	}
+
+
+
+	void print() {
+		std::cout
+			<< "\nDateOfAge: " << Date
+			<< "\nFIO: " << name << " " << lastName << " " << superLastName
+			<< "\ndateOfAge: " << Date << month << year
+			<< "\nphone: " << phone
+		<< std::endl; }
+
+};
+	class Address
+	{
+	private:
+		std::string collegeAdress;
+		std::string regestration;
+		std::string NameCollege;
+
+
+	public:
+		Address(std::string p_collegeAdress, std::string p_regestration, std::string p_NameCollege) : collegeAdress(p_collegeAdress), regestration(p_regestration), NameCollege(p_NameCollege) {};
+		std::string GetCollegeAdress()
+		{
+			return collegeAdress;
+		}
+		std::string GetRegestration()
+		{
+			return regestration;
+		}
+		std::string GetNameCollege()
+		{
+			return NameCollege;
+		}
+		void print() {
+			std::cout
+				<< "\nCollege Name: " << NameCollege
+				<< "\nCollege Address: " << collegeAdress
+				<< "\nRegistration: " << regestration
+				<< std::endl;
+		}
+	
+
+};
+int main()
+{
+	int day = 18;
+	int monrh = 2;
+	int year = 2000;
+	Student s_ivan("ivan", "ivanov", "ivanovich", 30, 2, 2002, "2222222");
+	s_ivan.print();
+	Address a_ivan("2", "dom2", "top_college");
+	a_ivan.print();
+}
